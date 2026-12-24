@@ -1,0 +1,2117 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_15.00.b,,GEN,FREEBIRD,R_F_15.00.b,R_F_15.00.b,"Generating F_15.00.b - Derecognition and financial liabilities associated with transferred financial assets: Derivatives, Deposits, Debt securities issued, Other financial liabilities","Update TableCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_FNNCL_ASST_INSTRMNT_ANNX_V,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN,
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT,
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM,
+CRRYNG_AMNT = CRRYNG_AMNT,
+TYP_RSK_TRNSFR = TYP_RSK_TRNSFR;",,2026-03-01,9999-12-31
+R_F_15.00.b_ALL,,GEN,FREEBIRD,R_F_15.00.b_ALL,R_F_15.00.b_ALL,"Generating common rules for F_15.00.b - Derecognition and financial liabilities associated with transferred financial assets: Derivatives, Deposits, Debt securities issued, Other financial liabilities","Select *
+where
+FNRP_RPRTNG_SCHM = FNRP_RPRTNG_SCHM_1;",,2026-03-01,9999-12-31
+R_F_15.00.b_C0040,,GEN,FREEBIRD,R_F_15.00.b_C0040,R_F_15.00.b_C0040,Generating F_15.00.b - Transferred financial assets entirely recognized: Associated liabilities: Carrying amount,"Update DataPointCube
+set
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_1,
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM_1100,
+CRRYNG_AMNT = CRRYNG_AMNT
+where
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_1
+and
+(INSTRMNT_RL_TYP in 
+(
+ABSTRCT_INSTRMNT_RL_TYP_37, 
+ABSTRCT_INSTRMNT_RL_TYP_46, 
+ABSTRCT_INSTRMNT_RL_TYP_47
+)
+or
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP in 
+(
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_5, 
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_6
+))
+and CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_15.00.b_C0050,,GEN,FREEBIRD,R_F_15.00.b_C0050,R_F_15.00.b_C0050,Generating F_15.00.b - Transferred financial assets entirely recognized: Associated liabilities: Of which securitizations,"Update DataPointCube
+set
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_1,
+TYP_RSK_TRNSFR = TYP_RSK_4,
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM_1100,
+CRRYNG_AMNT = CRRYNG_AMNT
+where
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_1
+and ASST_PL_TYP = ASST_PL_TYP_3
+and
+(INSTRMNT_RL_TYP in 
+(
+ABSTRCT_INSTRMNT_RL_TYP_37, 
+ABSTRCT_INSTRMNT_RL_TYP_46, 
+ABSTRCT_INSTRMNT_RL_TYP_47
+)
+or
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP in 
+(
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_5, 
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_6
+))
+and CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_15.00.b_C0060,,GEN,FREEBIRD,R_F_15.00.b_C0060,R_F_15.00.b_C0060,Generating F_15.00.b - Transferred financial assets entirely recognized: Associated liabilities: Of which repurchase agreements,"Update DataPointCube
+set
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_1,
+TYP_RSK_TRNSFR = TYP_RSK_5,
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM_1100,
+CRRYNG_AMNT = CRRYNG_AMNT
+where
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_1
+and
+(INSTRMNT_RL_TYP in 
+(
+ABSTRCT_INSTRMNT_RL_TYP_37, 
+ABSTRCT_INSTRMNT_RL_TYP_46, 
+ABSTRCT_INSTRMNT_RL_TYP_47
+)
+or
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP in 
+(
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_5, 
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_6
+))
+and CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_15.00.b_C0090,,GEN,FREEBIRD,R_F_15.00.b_C0090,R_F_15.00.b_C0090,Generating F_15.00.b - Transferred financial assets recognized to the extent of the institutions continuing involvement: Carrying amount of associated liabilities,"Update DataPointCube
+set
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_2,
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM_1100,
+CRRYNG_AMNT = CRRYNG_AMNT
+where
+TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT = RCGNTN_STTS_2
+and
+(INSTRMNT_RL_TYP in 
+(
+ABSTRCT_INSTRMNT_RL_TYP_37, 
+ABSTRCT_INSTRMNT_RL_TYP_46, 
+ABSTRCT_INSTRMNT_RL_TYP_47
+)
+or
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP in 
+(
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_5, 
+LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN_TYP_6
+))
+and CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0010,,GEN,FREEBIRD,R_F_15.00.b_R0010,R_F_15.00.b_R0010,Generating F_15.00.b - Total: Financial assets held for trading,"SUM(R0020, R0030, R0040)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0020,,GEN,FREEBIRD,R_F_15.00.b_R0020,R_F_15.00.b_R0020,Generating F_15.00.b - Total: Financial assets held for trading: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_2
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_2;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0030,,GEN,FREEBIRD,R_F_15.00.b_R0030,R_F_15.00.b_R0030,Generating F_15.00.b - Total: Financial assets held for trading: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_2
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_2;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0040,,GEN,FREEBIRD,R_F_15.00.b_R0040,R_F_15.00.b_R0040,Generating F_15.00.b - Total: Financial assets held for trading: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_2
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_2;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0041,,GEN,FREEBIRD,R_F_15.00.b_R0041,R_F_15.00.b_R0041,Generating F_15.00.b - Total: Trading financial assets,"SUM(R0042, R0043, R0044)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0042,,GEN,FREEBIRD,R_F_15.00.b_R0042,R_F_15.00.b_R0042,Generating F_15.00.b - Total: Trading financial assets: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_3
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_3;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0043,,GEN,FREEBIRD,R_F_15.00.b_R0043,R_F_15.00.b_R0043,Generating F_15.00.b - Total: Trading financial assets: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_3
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_3;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0044,,GEN,FREEBIRD,R_F_15.00.b_R0044,R_F_15.00.b_R0044,Generating F_15.00.b - Total: Trading financial assets: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_3
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_3;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0045,,GEN,FREEBIRD,R_F_15.00.b_R0045,R_F_15.00.b_R0045,Generating F_15.00.b - Total: Non-trading financial assets mandatorily at fair value through profit or loss,"SUM(R0046, R0047, R0048)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0046,,GEN,FREEBIRD,R_F_15.00.b_R0046,R_F_15.00.b_R0046,Generating F_15.00.b - Total: Non-trading financial assets mandatorily at fair value through profit or loss: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_41
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_41;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0047,,GEN,FREEBIRD,R_F_15.00.b_R0047,R_F_15.00.b_R0047,Generating F_15.00.b - Total: Non-trading financial assets mandatorily at fair value through profit or loss: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_41
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_41;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0048,,GEN,FREEBIRD,R_F_15.00.b_R0048,R_F_15.00.b_R0048,Generating F_15.00.b - Total: Non-trading financial assets mandatorily at fair value through profit or loss: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_41
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_41;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0050,,GEN,FREEBIRD,R_F_15.00.b_R0050,R_F_15.00.b_R0050,Generating F_15.00.b - Total: Financial assets designated at fair value through profit or loss,"SUM(R0060, R0070, R0080)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0060,,GEN,FREEBIRD,R_F_15.00.b_R0060,R_F_15.00.b_R0060,Generating F_15.00.b - Total: Financial assets designated at fair value through profit or loss: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_47
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0070,,GEN,FREEBIRD,R_F_15.00.b_R0070,R_F_15.00.b_R0070,Generating F_15.00.b - Total: Financial assets designated at fair value through profit or loss: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_391
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49,ACCNTNG_CLSSFCTN_4);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0080,,GEN,FREEBIRD,R_F_15.00.b_R0080,R_F_15.00.b_R0080,Generating F_15.00.b - Total: Financial assets designated at fair value through profit or loss: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_391
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_49,ACCNTNG_CLSSFCTN_4);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0091,,GEN,FREEBIRD,R_F_15.00.b_R0091,R_F_15.00.b_R0091,Generating F_15.00.b - Total: Financial assets at fair value through other comprehensive income,"SUM(R0092, R0093, R0094)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0092,,GEN,FREEBIRD,R_F_15.00.b_R0092,R_F_15.00.b_R0092,Generating F_15.00.b - Total: Financial assets at fair value through other comprehensive income: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_8
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_8;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0093,,GEN,FREEBIRD,R_F_15.00.b_R0093,R_F_15.00.b_R0093,Generating F_15.00.b - Total: Financial assets at fair value through other comprehensive income: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_8
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_8;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0094,,GEN,FREEBIRD,R_F_15.00.b_R0094,R_F_15.00.b_R0094,Generating F_15.00.b - Total: Financial assets at fair value through other comprehensive income: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_8
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_8;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0121,,GEN,FREEBIRD,R_F_15.00.b_R0121,R_F_15.00.b_R0121,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value through profit or loss,"SUM(R0122, R0123, R0124)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0122,,GEN,FREEBIRD,R_F_15.00.b_R0122,R_F_15.00.b_R0122,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value through profit or loss: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_7
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_7;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0123,,GEN,FREEBIRD,R_F_15.00.b_R0123,R_F_15.00.b_R0123,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value through profit or loss: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_7
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_7;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0124,,GEN,FREEBIRD,R_F_15.00.b_R0124,R_F_15.00.b_R0124,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value through profit or loss: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_7
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_7;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0125,,GEN,FREEBIRD,R_F_15.00.b_R0125,R_F_15.00.b_R0125,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value to equity,"SUM(R0126, R0127, R0128)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0126,,GEN,FREEBIRD,R_F_15.00.b_R0126,R_F_15.00.b_R0126,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value to equity: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_9
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_9;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0127,,GEN,FREEBIRD,R_F_15.00.b_R0127,R_F_15.00.b_R0127,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value to equity: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_9
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_9;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0128,,GEN,FREEBIRD,R_F_15.00.b_R0128,R_F_15.00.b_R0128,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at fair value to equity: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_9
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_9;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0131,,GEN,FREEBIRD,R_F_15.00.b_R0131,R_F_15.00.b_R0131,Generating F_15.00.b - Total: Financial assets at amortised cost,"SUM(R0132, R0133)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0132,,GEN,FREEBIRD,R_F_15.00.b_R0132,R_F_15.00.b_R0132,Generating F_15.00.b - Total: Financial assets at amortised cost: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_6
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_6;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0133,,GEN,FREEBIRD,R_F_15.00.b_R0133,R_F_15.00.b_R0133,Generating F_15.00.b - Total: Financial assets at amortised cost: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_6
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_6;",,2026-03-01,9999-12-31
+R_F_15.00.b_R0181,,GEN,FREEBIRD,R_F_15.00.b_R0181,R_F_15.00.b_R0181,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at a cost-based method,"SUM(R0182, R0183, R0200)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0182,,GEN,FREEBIRD,R_F_15.00.b_R0182,R_F_15.00.b_R0182,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at a cost-based method: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_17
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_76, ACCNTNG_CLSSFCTN_77);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0183,,GEN,FREEBIRD,R_F_15.00.b_R0183,R_F_15.00.b_R0183,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at a cost-based method: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_17
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_76, ACCNTNG_CLSSFCTN_77);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0184,,GEN,FREEBIRD,R_F_15.00.b_R0184,R_F_15.00.b_R0184,Generating F_15.00.b - Total: Other non-trading non-derivative financial assets,"SUM(R0185, R0186, R0187)",,2026-03-01,9999-12-31
+R_F_15.00.b_R0185,,GEN,FREEBIRD,R_F_15.00.b_R0185,R_F_15.00.b_R0185,Generating F_15.00.b - Total: Other non-trading non-derivative financial assets: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_15
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0186,,GEN,FREEBIRD,R_F_15.00.b_R0186,R_F_15.00.b_R0186,Generating F_15.00.b - Total: Other non-trading non-derivative financial assets: Debt securities,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_15
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1116
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0187,,GEN,FREEBIRD,R_F_15.00.b_R0187,R_F_15.00.b_R0187,Generating F_15.00.b - Total: Other non-trading non-derivative financial assets: Loans and advances,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_15
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_73, ACCNTNG_CLSSFCTN_74);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0190,,GEN,FREEBIRD,R_F_15.00.b_R0190,R_F_15.00.b_R0190,Generating F_15.00.b - Total,"Update DataPointCube -- The following algorithm corresponds to SUM(R0010, R0041, R0045, R0050, R0091, R0121, R0125, R0131, R0181, R0184)
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_T3,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_713
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V in 
+(
+TYP_INSTRMNT_1115, 
+TYP_INSTRMNT_1116, 
+TYP_INSTRMNT_1117
+)
+and  ACCNTNG_CLSSFCTN in 
+(
+ACCNTNG_CLSSFCTN_2,
+ACCNTNG_CLSSFCTN_3, 
+ACCNTNG_CLSSFCTN_41,
+
+ACCNTNG_CLSSFCTN_44, 
+ACCNTNG_CLSSFCTN_4, 
+ACCNTNG_CLSSFCTN_49,
+ACCNTNG_CLSSFCTN_8, 
+ACCNTNG_CLSSFCTN_7, 
+ACCNTNG_CLSSFCTN_9, 
+ACCNTNG_CLSSFCTN_6, 
+ACCNTNG_CLSSFCTN_76, 
+ACCNTNG_CLSSFCTN_77, 
+ACCNTNG_CLSSFCTN_73, 
+ACCNTNG_CLSSFCTN_74
+);",,2026-03-01,9999-12-31
+R_F_15.00.b_R0200,,GEN,FREEBIRD,R_F_15.00.b_R0200,R_F_15.00.b_R0200,Generating F_15.00.b - Total: Non-trading non-derivative financial assets measured at a cost-based method: Equity instruments,"Update DataPointCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_17
+where
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1115
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_76, ACCNTNG_CLSSFCTN_77);",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_15.00.b_OL__TYP_ACCNTNG_ITM_1100_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_15.00.b_OL__TYP_ACCNTNG_ITM_1100_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_15.00.b_OL__TYP_ACCNTNG_ITM_1100_INSTRMNT_RL__TYP_FNNCL_ASST_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,TYP_FNNCL_ASST_INSTRMNT_ANNX_V,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,"	@lineage(dependencies={""INSTRMNT_RL.TYP_FNNCL_ASST_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_ASST_INSTRMNT_ANNX_V(self):
+		return self.INSTRMNT_RL.TYP_FNNCL_ASST_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_15.00.b_OL__TYP_ACCNTNG_ITM_1100_INSTRMNT_RL__TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT,,GEN,FREEBIRD,Populate Treatment of securitised / transferred assets in balance sheet (TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT,Populate Treatment of securitised / transferred assets in balance sheet (TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT) for the TYP_ACCNTNG_ITM_1100_INSTRMNT_RL slice in report F 15.00.b,"	@lineage(dependencies={""RPRCHS_TRNSCTN_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_GVN_ASSGNMNT.TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT""})
+	def TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT(self):
+		return self.RPRCHS_TRNSCTN_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_GVN_ASSGNMNT.TRTMNT_TRNSFRRD_ASSTS_BLNC_SHT
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0010_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0010_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0010_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0010_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0020_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0020_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0020_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0020_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0030_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0030_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0030_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0030_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0040_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0040_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0040_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0040_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0040, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0041_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0041_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0041_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0041_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0041, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0042_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0042_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0042_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0042_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0042, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0043_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0043_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0043_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0043_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0043, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0044_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0044_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0044_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0044_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0044, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0045_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0045_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0045_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0045_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0045, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0046_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0046_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0046_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0046_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0046, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0047_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0047_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0047_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0047_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0047, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0048_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0048_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0048_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0048_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0048, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0050_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0050_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0050_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0050_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0050, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0060_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0060_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0060_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0060_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0060, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0070_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0070_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0070_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0070_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0070, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0080_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0080_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0080_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0080_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0080, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0091_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0091_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0091_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0091_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0091, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0092_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0092_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0092_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0092_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0092, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0093_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0093_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0093_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0093_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0093, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0094_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0094_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0094_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0094_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0094, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0121_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0121_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0121_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0121_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0121, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0122_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0122_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0122_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0122_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0122, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0123_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0123_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0123_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0123_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0123, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0124_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0124_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0124_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0124_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0124, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0125_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0125_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0125_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0125_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0125, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0126_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0126_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0126_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0126_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0126, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0127_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0127_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0127_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0127_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0127, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0128_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0128_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0128_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0128_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0128, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0131_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0131_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0131_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0131_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0131, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0132_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0132_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0132_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0132_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0132, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0133_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0133_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0133_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0133_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0133, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0181_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0181_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0181_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0181_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0181, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0182_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0182_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0182_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0182_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0182, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0183_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0183_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0183_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0183_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0183, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0184_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0184_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0184_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0184_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0184, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0185_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0185_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0185_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0185_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0185, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0186_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0186_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0186_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0186_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0186, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0187_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0187_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0187_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0187_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0187, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0190_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0190_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0190_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0190_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0190, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0200_C0040_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0040 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0040 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0200_C0050_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0050 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0050 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0200_C0060_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0060 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0060 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_15.00.b_R0200_C0090_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0090 (F 15.00.b)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0200, column 0090 (F 15.00.b)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1100_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_15_00_b_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
